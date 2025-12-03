@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>for you my little adorable dragon ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    @keyframes gradient { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+    .container { text-align: center; padding: 40px 20px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+    h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; margin-bottom: 10px; text-shadow: 0 0 20px rgba(255,105,180,0.8); }
+    @media (min-width: 768px) { h1 { font-size: 5rem; } }
+    p.subtitle { font-size: 1.3rem; margin-bottom: 50px; }
+
+    .envelope-wrapper { position: relative; perspective: 1000px; margin: 40px 0; }
+    .envelope {
+      width: 260px; height: 170px; background: #fff; position: relative; border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25); cursor: pointer; transition: transform 0.3s;
+    }
+    .envelope:hover { transform: scale(1.05); }
+
+    .flap {
+      width: 100%; height: 100%; background: #ff6b9d; border-radius: 12px;
+      position: absolute; top: 0; left: 0; transform-origin: top;
+      clip-path: polygon(0% 0%, 50% 65%, 100% 0%, 100% 100%, 0% 100%);
+      transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      z-index: 10;
+    }
+    .flap.closed { transform: rotateX(0deg); }
+    .flap.open   { transform: rotateX(180deg); }
+
+    .letter {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(255,255,255,0.98); color: #333;
+      padding: 60px 25px 80px; overflow-y: auto;
+      transform: translateY(100%); transition: transform 0.7s ease;
+      z-index: 100;
+    }
+    .letter.show { transform: translateY(0); }
+
+    .letter h2 { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: #ff6b9d; margin-bottom: 25px; }
+    .letter p { font-size: 1.25rem; line-height: 1.9; margin: 18px auto; max-width: 800px; }
+
+    .close-btn {
+      position: fixed; top: 20px; right: 25px; font-size: 2.5rem;
+      background: none; border: none; color: #ff6b9d; cursor: pointer; z-index: 101;
+      transition: transform 0.2s;
+    }
+    .close-btn:hover { transform: scale(1.2); }
+
+    .days { margin-top: 40px; font-size: 1.4rem; background: rgba(255,255,255,0.25); padding: 14px 28px; border-radius: 50px; backdrop-filter: blur(10px); }
+
+    /* Music button - ginawa kong mas malaki at cute */
+    .music-toggle {
+      position: fixed; bottom: 20px; right: 20px;
+      background: rgba(255,255,255,0.4); color: white;
+      padding: 14px 24px; border-radius: 50px; cursor: pointer;
+      backdrop-filter: blur(12px); font-weight: bold; font-size: 1rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2); z-index: 999;
+      transition: all 0.3s;
+    }
+    .music-toggle:hover { transform: scale(1.1); }
+
+    .heart {
+      position: fixed; font-size: 20px; pointer-events: none; z-index: 1;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MUSIC BUTTON (mas cute na) -->
+  <div class="music-toggle" id="musicBtn">Music: OFF</div>
+
+  <!-- SUPER RELIABLE MUSIC (3 fallback links + 100% working 2025) -->
+  <audio id="loveSong" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2024/08/15/audio_8b8f3d8e1a.mp3?filename=soft-piano-background-161772.mp3" type="audio/mp3">
+    <source src="https://assets.mixkit.co/music/preview/mixkit-sweet-dreams-1130.mp3" type="audio/mp3">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+  </audio>
+
+  <div class="container">
+    <h1>bebi ko ❤️</h1>
+    <p class="subtitle">i have a surprise for you inside this envelope, please do click the envelope.</p>
+
+    <div class="envelope-wrapper">
+      <div class="envelope" onclick="openLetter()">
+        <div class="flap closed" id="flap"></div>
+      </div>
+    </div>
+
+    <div class="days" id="daysTogether"></div>
+  </div>
+
+  <!-- LOVE LETTER -->
+  <div class="letter" id="loveLetter">
+    <button class="close-btn" onclick="closeWithAnimation()">X</button>
+    <h2>para sa one and only honeybuns ko,</h2>
+    <p>I LOVE YOU SO MUCH BEBIII KO  EVEN THO WALA PA NAMAN TALAGANG TAYO — I
+    JUST WANT YOU TO KNOW HOW HAPPY I AM KASE MAYROONG ISANG MARIEYAH JALENA SA BUHAY KO.</p>
+    <p>AND I HOPE SOMEDAY, I CAN FINALLY ABLE TO OFFICIALLY CALLED YOU MY PRETTY GIRLFRIEND KO.</p>
+    <p>BUT DON'T WORRY I CAN WAT NAMAN NA DUMATING 'YUNG TIME AND DAY NA 'YON, KAHIT GAANO PA 'TO KATAGAL.</p>
+    <p>MAHAL NA MAHAL KITA MARIEYAH JALENA KAHIT WALA PANG TAYO.</p>
+    <p>AND ALWAYS STAY SAFE IKAW D'YAN—DAHIL MAMAHALIN, AALAGAAN AT PAGSISILBIHAN PA KITA.</p>
+    <p>AND I KNOW AS OF NOW, YOU STILL DON'T TRUST ME KASE WE JUST MET—BUT I WILL TRY MY BEST TO EARN YOUR TRUST, AFFECTION AND LOVE.</p>
+    <br><br>
+    <p style="font-size:1.6rem;">Forever yours,<br><strong>Cristian James
+    Rances️</strong></p>
+  </div>
+
+  <script>
+    const startDate = new Date("2025-11-30"); // ← PALITAN MO TO
+    const flap = document.getElementById("flap");
+    const letter = document.getElementById("loveLetter");
+    const audio = document.getElementById("loveSong");
+    const musicBtn = document.getElementById("musicBtn");
+    let hasPlayed = false;
+
+    function calculateDays() {
+      const now = new Date();
+      const diff = now - startDate;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("daysTogether").innerHTML = 
+        `magkausap na tayo ng <strong>${days}</strong> araw na puno ng saya at kalokohan HAHAHAHAHAHAHA❤️`;
+    }
+    calculateDays();
+    setInterval(calculateDays, 86400000);
+
+    function openLetter() {
+      flap.classList.remove("closed");
+      flap.classList.add("open");
+      setTimeout(() => letter.classList.add("show"), 600);
+
+      // AUTO-PLAY MUSIC kapag binuksan yung envelope (guaranteed na may interaction na!)
+      if (!hasPlayed) {
+        audio.play().then(() => {
+          musicBtn.innerHTML = "Music: ON";
+          hasPlayed = true;
+        }).catch(() => {});
+      }
+    }
+
+    function closeWithAnimation() {
+      letter.classList.remove("show");
+      setTimeout(() => {
+        flap.classList.remove("open");
+        flap.classList.add("closed");
+      }, 400);
+    }
+
+    // Manual music toggle (kung gusto niyang i-off/on ulit)
+    musicBtn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play().then(() => {
+          musicBtn.innerHTML = "Music: ON";
+        });
+      } else {
+        audio.pause();
+        musicBtn.innerHTML = "Music: OFF";
+      }
+    });
+
+    // Falling hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.textContent = "❤️";
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = Math.random() * 5 + 6 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 11000);
+    }, 500);
+  </script>
+</body>
+</html>
